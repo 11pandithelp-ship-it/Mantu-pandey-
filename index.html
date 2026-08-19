@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>पंडित मंटू पांडेय जी | North Indian Pandit in Bangalore</title>
+<meta name="description" content="बैंगलोर में उत्तर भारतीय हिंदी पंडित जी - गृह प्रवेश, सत्यनारायण कथा, रुद्राभिषेक एवं समस्त पूजा-पाठ सेवाएं">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7a0026">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#7a0026;
+    --maroon-dark:#4d0016;
+    --gold:#d4af37;
+    --gold-light:#f3d98b;
+    --cream:#fff8ec;
+    --text:#2b1608;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Noto Sans Devanagari','Poppins',sans-serif;
+    background:var(--cream);
+    color:var(--text);
+  }
+  a{text-decoration:none;color:inherit;}
+
+  /* HEADER */
+  header{
+    background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));
+    color:var(--gold-light);
+    padding:22px 16px 28px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 4px 18px rgba(0,0,0,.25);
+  }
+  header::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:-10px;height:10px;
+    background:repeating-linear-gradient(45deg,var(--gold) 0 10px, transparent 10px 20px);
+    opacity:.35;
+  }
+  #logoImg{
+    width:78px;height:78px;border-radius:50%;
+    object-fit:cover;border:3px solid var(--gold);
+    background:#fff;display:block;margin:0 auto 10px;
+  }
+  header h1{
+    margin:4px 0 2px;
+    font-size:1.5rem;
+    font-weight:900;
+    color:var(--gold-light);
+    letter-spacing:.3px;
+  }
+  header p.tag{
+    margin:0;font-size:.95rem;color:#f3e3c3;font-weight:500;
+  }
+
+  /* PHOTO / INTRO */
+  .intro{
+    max-width:640px;margin:22px auto;padding:0 16px;
+    text-align:center;
+  }
+  #panditPhoto{
+    width:150px;height:150px;border-radius:50%;
+    object-fit:cover;border:4px solid var(--gold);
+    box-shadow:0 6px 16px rgba(122,0,38,.25);
+    margin-bottom:14px;background:#fff;
+  }
+  .intro h2{color:var(--maroon);font-size:1.15rem;margin:6px 0;}
+  .intro p{font-size:.95rem;line-height:1.6;color:#4a3220;}
+
+  /* CTA BUTTONS */
+  .cta-row{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+    margin:18px 0 6px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 20px;border-radius:30px;
+    font-weight:700;font-size:.95rem;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+    border:none;cursor:pointer;
+  }
+  .btn-whatsapp{background:#25D366;color:#fff;}
+  .btn-call{background:var(--maroon);color:var(--gold-light);}
+
+  /* SERVICES */
+  .services-section{
+    max-width:900px;margin:34px auto;padding:0 16px;
+  }
+  .services-section h2{
+    text-align:center;color:var(--maroon);
+    font-size:1.3rem;margin-bottom:4px;
+  }
+  .services-section .sub{
+    text-align:center;color:#8a6d4a;font-size:.85rem;margin-bottom:20px;
+  }
+  .services-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:14px;
+  }
+  .service-card{
+    background:#fff;border:1px solid #f0dfb8;
+    border-left:5px solid var(--gold);
+    border-radius:10px;padding:14px 16px;
+    font-size:.95rem;font-weight:600;color:var(--maroon-dark);
+    display:flex;align-items:center;gap:10px;
+    box-shadow:0 2px 6px rgba(122,0,38,.06);
+    transition:transform .15s;
+  }
+  .service-card:hover{transform:translateY(-2px);}
+  .service-card .om{color:var(--gold);font-size:1.2rem;}
+
+  /* FLOATING WHATSAPP */
+  .float-wa{
+    position:fixed;right:16px;bottom:20px;
+    width:56px;height:56px;border-radius:50%;
+    background:#25D366;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;box-shadow:0 5px 14px rgba(0,0,0,.3);
+    z-index:50;
+  }
+
+  /* FOOTER */
+  footer{
+    background:var(--maroon-dark);color:#e9d8b8;
+    text-align:center;padding:26px 16px 20px;margin-top:40px;
+    font-size:.85rem;
+  }
+  footer .credit{opacity:.85;}
+  #adminTrigger{
+    display:inline-block;margin-top:10px;font-size:1.1rem;
+    color:var(--gold);cursor:pointer;opacity:.55;padding:6px 10px;
+  }
+
+  /* ADMIN MODAL */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.55);
+    display:none;align-items:center;justify-content:center;
+    z-index:200;padding:16px;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal{
+    background:#fff;border-radius:14px;max-width:480px;width:100%;
+    max-height:88vh;overflow-y:auto;padding:22px;position:relative;
+  }
+  .modal h3{color:var(--maroon);margin-top:0;}
+  .modal label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px;color:#4a3220;}
+  .modal input[type=text],.modal input[type=tel],.modal input[type=password]{
+    width:100%;padding:10px;border:1px solid #ddc9a3;border-radius:8px;font-size:.9rem;
+  }
+  .modal input[type=file]{width:100%;}
+  .modal .close-x{
+    position:absolute;top:12px;right:16px;font-size:1.4rem;
+    cursor:pointer;color:#999;
+  }
+  .modal .save-btn{
+    background:var(--maroon);color:#fff;border:none;padding:11px 18px;
+    border-radius:8px;font-weight:700;cursor:pointer;margin-top:16px;width:100%;
+  }
+  .modal .row-flex{display:flex;gap:8px;margin-top:8px;}
+  .modal .row-flex input{flex:1;}
+  .modal .add-btn{background:var(--gold);color:var(--maroon-dark);border:none;padding:0 14px;border-radius:8px;font-weight:700;cursor:pointer;}
+  #adminServiceList{list-style:none;padding:0;margin:10px 0;}
+  #adminServiceList li{
+    display:flex;justify-content:space-between;align-items:center;
+    background:#fdf6e3;padding:8px 10px;border-radius:6px;margin-bottom:6px;font-size:.88rem;
+  }
+  #adminServiceList li button{
+    background:#c0392b;color:#fff;border:none;border-radius:5px;
+    padding:3px 9px;cursor:pointer;font-size:.75rem;
+  }
+  .preview-thumb{width:60px;height:60px;border-radius:8px;object-fit:cover;margin-top:6px;border:1px solid #ddc9a3;}
+  .save-msg{color:green;font-size:.85rem;margin-top:8px;display:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <img id="logoImg" src="" alt="Logo">
+  <h1 id="panditName">पंडित मंटू पांडेय जी</h1>
+  <p class="tag" id="panditTag">North Indian Hindi Pandit Ji — Bangalore</p>
+</header>
+
+<div class="intro">
+  <img id="panditPhoto" src="" alt="Pandit Ji Photo">
+  <h2>हिंदी विधि-विधान से समस्त पूजा एवं संस्कार</h2>
+  <p>बैंगलोर में उत्तर भारतीय परंपरा के अनुसार शुद्ध वैदिक मंत्रोच्चार के साथ घर बैठे पूजा-पाठ सेवा। गृह प्रवेश से लेकर विवाह संस्कार तक — हर शुभ अवसर पर पंडित जी उपलब्ध।</p>
+  <div class="cta-row">
+    <a class="btn btn-whatsapp" id="waBtn" href="#" target="_blank">🟢 WhatsApp पर संपर्क करें</a>
+    <a class="btn btn-call" id="callBtn" href="#">📞 कॉल करें</a>
+  </div>
+</div>
+
+<section class="services-section">
+  <h2>हमारी पूजा सेवाएं</h2>
+  <p class="sub">बुकिंग हेतु WhatsApp पर संपर्क करें</p>
+  <div class="services-grid" id="servicesGrid"></div>
+</section>
+
+<a class="float-wa" id="floatWa" href="#" target="_blank">🟢</a>
+
+<footer>
+  <div class="credit">© <span id="yearSpan"></span> पंडित मंटू पांडेय जी — बैंगलोर सेवा | Powered by Pandit Digital Growth Services</div>
+  <span id="adminTrigger" title="">ॐ</span>
+</footer>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="pinOverlay">
+  <div class="modal">
+    <span class="close-x" onclick="closeModal('pinOverlay')">&times;</span>
+    <h3>Admin Login</h3>
+    <label>PIN दर्ज करें</label>
+    <input type="password" id="pinInput" placeholder="4-अंक PIN" inputmode="numeric">
+    <button class="save-btn" onclick="checkPin()">Login</button>
+    <p style="font-size:.75rem;color:#999;margin-top:10px;">Default PIN: 1234 (पहली बार लॉगिन के बाद बदल लें)</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="adminOverlay">
+  <div class="modal">
+    <span class="close-x" onclick="closeModal('adminOverlay')">&times;</span>
+    <h3>Admin Panel</h3>
+
+    <label>पंडित जी का नाम</label>
+    <input type="text" id="inpName">
+
+    <label>Tagline</label>
+    <input type="text" id="inpTag">
+
+    <label>WhatsApp Number (91XXXXXXXXXX)</label>
+    <input type="text" id="inpWhatsapp">
+
+    <label>Call Number (+91XXXXXXXXXX)</label>
+    <input type="text" id="inpCall">
+
+    <label>Logo अपलोड करें</label>
+    <input type="file" id="inpLogoFile" accept="image/*">
+    <img class="preview-thumb" id="logoPreview">
+
+    <label>फोटो अपलोड करें</label>
+    <input type="file" id="inpPhotoFile" accept="image/*">
+    <img class="preview-thumb" id="photoPreview">
+
+    <label>सेवा सूची (Services)</label>
+    <ul id="adminServiceList"></ul>
+    <div class="row-flex">
+      <input type="text" id="newServiceInput" placeholder="नई सेवा जोड़ें...">
+      <button class="add-btn" onclick="addService()">+ Add</button>
+    </div>
+
+    <label>Admin PIN बदलें (वैकल्पिक)</label>
+    <input type="password" id="inpNewPin" placeholder="नया 4-अंक PIN" inputmode="numeric">
+
+    <button class="save-btn" onclick="saveAdminData()">Save Changes</button>
+    <p class="save-msg" id="saveMsg">✅ सेव हो गया!</p>
+  </div>
+</div>
+
+<script>
+const DEFAULT_SERVICES = [
+  "गृह प्रवेश पूजा","वास्तु शांति पूजा","भूमि पूजन","सत्यनारायण कथा","रुद्राभिषेक",
+  "नवग्रह शांति पूजा","कालसर्प दोष पूजा","महामृत्युंजय जाप","शनि / राहु-केतु शांति पूजा",
+  "मंगल दोष निवारण पूजा","लक्ष्मी / कनकधारा पूजा","सुदर्शन होम (हवन)","गणेश / संकष्टी चतुर्थी पूजा",
+  "दुर्गा सप्तशती पाठ / चंडी होम","नामकरण संस्कार","मुंडन संस्कार","अन्नप्राशन संस्कार",
+  "जनेऊ (उपनयन) संस्कार","विवाह पूजन","संतान गोपाल पूजा","सरस्वती पूजा / विद्यारंभ",
+  "श्राद्ध एवं तर्पण (पितृ पूजा)"
+];
+
+const DEFAULTS = {
+  name: "पंडित मंटू पांडेय जी",
+  tag: "North Indian Hindi Pandit Ji — Bangalore",
+  whatsapp: "917762931331",
+  call: "+917762931331",
+  logo: "icon-192.png",
+  photo: "icon-512.png",
+  services: DEFAULT_SERVICES,
+  pin: "1234"
+};
+
+function loadData(){
+  let d = localStorage.getItem("panditSiteData");
+  if(!d) return {...DEFAULTS};
+  try{ return {...DEFAULTS, ...JSON.parse(d)}; }catch(e){ return {...DEFAULTS}; }
+}
+function saveData(d){
+  localStorage.setItem("panditSiteData", JSON.stringify(d));
+}
+
+let siteData = loadData();
+
+function render(){
+  document.getElementById("panditName").textContent = siteData.name;
+  document.getElementById("panditTag").textContent = siteData.tag;
+  document.getElementById("logoImg").src = siteData.logo;
+  document.getElementById("panditPhoto").src = siteData.photo;
+
+  const waNum = siteData.whatsapp.replace(/\D/g,"");
+  const waLink = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("नमस्ते पंडित जी, मुझे पूजा बुकिंग के लिए जानकारी चाहिए।");
+  document.getElementById("waBtn").href = waLink;
+  document.getElementById("floatWa").href = waLink;
+  document.getElementById("callBtn").href = "tel:" + siteData.call;
+
+  const grid = document.getElementById("servicesGrid");
+  grid.innerHTML = "";
+  siteData.services.forEach(s=>{
+    const div = document.createElement("div");
+    div.className = "service-card";
+    div.innerHTML = `<span class="om">🕉️</span><span>${s}</span>`;
+    grid.appendChild(div);
+  });
+
+  document.getElementById("yearSpan").textContent = new Date().getFullYear();
+}
+render();
+
+// ---- ADMIN LOGIC ----
+function openModal(id){ document.getElementById(id).classList.add("active"); }
+function closeModal(id){ document.getElementById(id).classList.remove("active"); }
+
+document.getElementById("adminTrigger").addEventListener("click", ()=>{
+  openModal("pinOverlay");
+});
+
+function checkPin(){
+  const val = document.getElementById("pinInput").value;
+  if(val === siteData.pin){
+    closeModal("pinOverlay");
+    document.getElementById("pinInput").value = "";
+    openAdminPanel();
+  } else {
+    alert("गलत PIN! पुनः प्रयास करें।");
+  }
+}
+
+let tempServices = [];
+function openAdminPanel(){
+  document.getElementById("inpName").value = siteData.name;
+  document.getElementById("inpTag").value = siteData.tag;
+  document.getElementById("inpWhatsapp").value = siteData.whatsapp;
+  document.getElementById("inpCall").value = siteData.call;
+  document.getElementById("logoPreview").src = siteData.logo;
+  document.getElementById("photoPreview").src = siteData.photo;
+  tempServices = [...siteData.services];
+  renderAdminServiceList();
+  openModal("adminOverlay");
+}
+
+function renderAdminServiceList(){
+  const ul = document.getElementById("adminServiceList");
+  ul.innerHTML = "";
+  tempServices.forEach((s,i)=>{
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${s}</span><button onclick="removeService(${i})">हटाएं</button>`;
+    ul.appendChild(li);
+  });
+}
+function addService(){
+  const inp = document.getElementById("newServiceInput");
+  const val = inp.value.trim();
+  if(val){
+    tempServices.push(val);
+    inp.value = "";
+    renderAdminServiceList();
+  }
+}
+function removeService(i){
+  tempServices.splice(i,1);
+  renderAdminServiceList();
+}
+
+function fileToBase64(file, cb){
+  const reader = new FileReader();
+  reader.onload = e => cb(e.target.result);
+  reader.readAsDataURL(file);
+}
+
+document.getElementById("inpLogoFile").addEventListener("change", function(){
+  if(this.files[0]) fileToBase64(this.files[0], data=>{
+    document.getElementById("logoPreview").src = data;
+    document.getElementById("logoPreview").dataset.newval = data;
+  });
+});
+document.getElementById("inpPhotoFile").addEventListener("change", function(){
+  if(this.files[0]) fileToBase64(this.files[0], data=>{
+    document.getElementById("photoPreview").src = data;
+    document.getElementById("photoPreview").dataset.newval = data;
+  });
+});
+
+function saveAdminData(){
+  siteData.name = document.getElementById("inpName").value.trim() || siteData.name;
+  siteData.tag = document.getElementById("inpTag").value.trim() || siteData.tag;
+  siteData.whatsapp = document.getElementById("inpWhatsapp").value.trim() || siteData.whatsapp;
+  siteData.call = document.getElementById("inpCall").value.trim() || siteData.call;
+
+  const newLogo = document.getElementById("logoPreview").dataset.newval;
+  if(newLogo) siteData.logo = newLogo;
+  const newPhoto = document.getElementById("photoPreview").dataset.newval;
+  if(newPhoto) siteData.photo = newPhoto;
+
+  siteData.services = [...tempServices];
+
+  const newPin = document.getElementById("inpNewPin").value.trim();
+  if(newPin && newPin.length===4) siteData.pin = newPin;
+
+  saveData(siteData);
+  render();
+
+  document.getElementById("saveMsg").style.display = "block";
+  setTimeout(()=>{ document.getElementById("saveMsg").style.display = "none"; closeModal("adminOverlay"); }, 900);
+}
+
+// close modal on outside click
+document.querySelectorAll(".modal-overlay").forEach(ov=>{
+  ov.addEventListener("click", e=>{ if(e.target===ov) ov.classList.remove("active"); });
+});
+
+// ---- PWA SERVICE WORKER ----
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "पंडित मंटू पांडेय जी - Bangalore Pandit Service",
+  "short_name": "Pandit Mantu Pandey",
+  "description": "North Indian Hindi Pandit Ji in Bangalore - गृह प्रवेश, सत्यनारायण कथा, रुद्राभिषेक एवं समस्त पूजा-पाठ सेवाएं",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8ec",
+  "theme_color": "#7a0026",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
